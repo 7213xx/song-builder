@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寒山听雨录 · 宋式清冷个人博客 — Song Builder Example</title>
+  <style>
+    :root {
+      --canvas: #F4F6F5;
+      --paper: #FAFBF9;
+      --line: #DFE5E4;
+      --ink-1: #212A2C;
+      --ink-2: #5C6A6D;
+      --ink-3: #93A0A3;
+      --celadon: #4D7370;
+      --celadon-deep: #385755;
+      --celadon-tint: #DCE7E5;
+      --celadon-mist: #EDF3F2;
+      --seal: #9E473A;
+      --shadow-glaze: 0 1px 2px rgba(33, 42, 44, 0.03), 0 12px 32px -12px rgba(33, 42, 44, 0.06);
+      --ease-song: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --canvas: #111618;
+      --paper: #171D20;
+      --line: #232D31;
+      --ink-1: #E5EAE9;
+      --ink-2: #9AA8AB;
+      --ink-3: #647377;
+      --celadon: #7FA8A4;
+      --celadon-deep: #B5D2CF;
+      --celadon-tint: rgba(127, 168, 164, 0.16);
+      --celadon-mist: rgba(127, 168, 164, 0.08);
+      --seal: #B95B4D;
+      --shadow-glaze: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      line-height: 1.85;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 260ms var(--ease-song), color 260ms var(--ease-song);
+    }
+
+    /* 生宣微纤维肌理 (2.8% opacity) */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      z-index: 0;
+    }
+
+    /* 右上角汝窑开片冰裂纹 (7% opacity + 径向淡出) */
+    .crackle-corner {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 360px;
+      height: 360px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.08;
+      mask-image: radial-gradient(circle at top right, black 10%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at top right, black 10%, transparent 72%);
+    }
+
+    /* 底部马一角淡墨远山雾 (6% opacity) */
+    .distant-hills {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.07;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .back-link {
+      color: var(--ink-2);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+      transition: color 160ms var(--ease-song);
+    }
+    .back-link:hover { color: var(--celadon); }
+
+    .theme-btn {
+      appearance: none;
+      background: var(--paper);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-song), color 160ms var(--ease-song), transform 110ms var(--ease-song);
+    }
+    .theme-btn:hover { border-color: var(--celadon); color: var(--celadon-deep); }
+    .theme-btn:active { transform: scale(0.97); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: start;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.5vw, 36px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1.4;
+    }
+
+    .seal {
+      width: 20px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--seal);
+      color: #FAFBF9;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: 0;
+    }
+
+    .motto {
+      color: var(--ink-2);
+      font-size: 15px;
+      max-width: 460px;
+    }
+
+    .vertical-note {
+      writing-mode: vertical-rl;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+      user-select: none;
+    }
+
+    /* 希克定律：筛选 ≤ 4 项 */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-song), color 140ms var(--ease-song);
+    }
+    .filter-btn:hover { color: var(--ink-1); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--celadon-tint);
+      color: var(--celadon-deep);
+      font-weight: 500;
+    }
+
+    .post-list {
+      list-style: none;
+    }
+
+    .post-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post-trigger {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 20px 0;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      cursor: pointer;
+      color: inherit;
+    }
+    .post-trigger:hover .post-title { color: var(--celadon); }
+
+    .post-num {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--celadon);
+      letter-spacing: 0.08em;
+    }
+
+    .post-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.45;
+      transition: color 160ms var(--ease-song);
+    }
+
+    .post-meta {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Grid 0fr -> 1fr 无声展开 */
+    .post-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 280ms var(--ease-song), opacity 240ms var(--ease-song);
+    }
+    .post-item[data-open="true"] .post-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .post-inner {
+      overflow: hidden;
+    }
+
+    .post-body {
+      margin: 0 0 24px 52px;
+      padding: 18px 20px;
+      background: var(--paper);
+      border-left: 2px solid var(--celadon);
+      border-radius: 0 4px 4px 0;
+      box-shadow: var(--shadow-glaze);
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+    .post-body p + p { margin-top: 12px; }
+    .post-body .quote {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--ink-3);
+      font-size: 14px;
+    }
+
+    .colophon {
+      margin-top: 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .vertical-note { display: none; }
+      .post-trigger { grid-template-columns: 28px 1fr; }
+      .post-meta { grid-column: 2; }
+      .post-body { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="xuan-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#xuan-noise)" />
+  </svg>
+
+  <svg class="crackle-corner" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+    <path d="M180 0 L152 64 L218 112 L320 96 M152 64 L88 94 L110 176 L218 112 M218 112 L248 206 L320 228 M110 176 L178 242 L248 206 M258 0 L240 58 L320 44"
+          stroke="#4D7370" stroke-width="0.9" />
+  </svg>
+
+  <svg class="distant-hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 145 Q 260 88 520 132 T 1060 116 T 1440 138 L 1440 200 L 0 200 Z" fill="#4D7370" />
+    <path d="M0 168 Q 340 124 720 156 T 1440 148 L 1440 200 L 0 200 Z" fill="#385755" />
+  </svg>
+
+  <div class="container">
+    <nav class="topbar">
+      <a class="back-link" href="./">← 返回示例总览</a>
+      <button class="theme-btn" id="themeToggle" type="button">切换 · 寒潭夜雪</button>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="title-row">
+          <h1>寒山听雨录</h1>
+          <span class="seal" title="宋式落款">录</span>
+        </div>
+        <p class="motto">
+          天寒昼短，宜静心写代码。记录独立产品、设计秩序与日常器物观察——不设弹窗订阅，不追热点更新。
+        </p>
+      </div>
+      <div class="vertical-note" aria-hidden="true">
+        <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
+          <path d="M0 0 H10 V12 L5 8 L0 12 Z" />
+        </svg>
+        岁在丙午 · 汝窑天青
+      </div>
+    </header>
+
+    <div class="filters" role="group" aria-label="文章分类">
+      <button class="filter-btn" data-cat="all" aria-pressed="true">全部篇目</button>
+      <button class="filter-btn" data-cat="product" aria-pressed="false">产品思考</button>
+      <button class="filter-btn" data-cat="craft" aria-pressed="false">界面器物</button>
+      <button class="filter-btn" data-cat="notes" aria-pressed="false">读书随笔</button>
+    </div>
+
+    <ul class="post-list" id="postList">
+      <li class="post-item" data-cat="craft" data-open="true">
+        <button class="post-trigger" type="button" aria-expanded="true">
+          <span class="post-num">壹</span>
+          <span class="post-title">为什么界面里最贵的组件，往往是一块克制的留白</span>
+          <span class="post-meta">2026-12-18 · 4 min</span>
+        </button>
+        <div class="post-panel">
+          <div class="post-inner">
+            <div class="post-body">
+              <p>多数界面显得拥挤，不是因为信息太多，而是因为组内间距与跨区块间距没有拉开差距。当你把 50% 的分割线拿掉，只靠 8pt 阶梯与字重深浅建立秩序，阅读的呼吸感会立刻浮现。</p>
+              <p>宋刻古籍所谓「计白当黑」，放到现代屏幕里依然成立：页面 80% 留给带色温的浅底，15% 给松烟淡墨，主色只占 5%，注意力反而最集中。</p>
+              <div class="quote">批注 · 对应 Song Builder 铁律 #5（色温统一）与 #7（非线性 8pt 间距）。</div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="post-item" data-cat="product" data-open="false">
+        <button class="post-trigger" type="button" aria-expanded="false">
+          <span class="post-num">贰</span>
+          <span class="post-title">独立开发者的「先删后画」：用四刀法砍掉首屏噪音</span>
+          <span class="post-meta">2026-12-09 · 5 min</span>
+        </button>
+        <div class="post-panel">
+          <div class="post-inner">
+            <div class="post-body">
+              <p>每次新开一个页面前，先只写一句话 JTBD：用户此时此刻想完成哪一件事？把与这件事无关的导航栏、装饰标签和「名称：/ 日期：」前缀全部删掉。</p>
+              <p>高频动作放到拇指热区且不设注册门槛，低频设置藏进二级入口——好工具的礼貌，是不把内部复杂度甩给用户。</p>
+              <div class="quote">批注 · 对应 Song Builder 铁律 #1（JTBD 锁定）与 #2（简约至上四刀法）。</div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="post-item" data-cat="craft" data-open="false">
+        <button class="post-trigger" type="button" aria-expanded="false">
+          <span class="post-num">叁</span>
+          <span class="post-title">300ms 以内的克制：为什么静谧产品拒绝弹跳动画</span>
+          <span class="post-meta">2026-11-27 · 3 min</span>
+        </button>
+        <div class="post-panel">
+          <div class="post-inner">
+            <div class="post-body">
+              <p>动效的物理性格必须和产品气质同频。阅读与记录类产品最怕抢戏的过冲回弹：采用 260–320ms 的缓出淡入与 Grid 0fr → 1fr 展开，退场比入场更快，视线才能始终停留在文字本身。</p>
+              <div class="quote">批注 · 对应 Song Builder 铁律 #9（300ms 与快退慢进）与 #10（无障碍降级）。</div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="post-item" data-cat="notes" data-open="false">
+        <button class="post-trigger" type="button" aria-expanded="false">
+          <span class="post-num">肆</span>
+          <span class="post-title">冬夜重读《简约至上》：把默认推断留给系统</span>
+          <span class="post-meta">2026-11-14 · 4 min</span>
+        </button>
+        <div class="post-panel">
+          <div class="post-inner">
+            <div class="post-body">
+              <p>能自动识别货币、时区、明暗偏好的地方，就不要再多画一个下拉框。把复杂留在代码内部，把清净留在用户眼前。</p>
+              <div class="quote">批注 · 读书摘录 · 无广告、无追踪脚本。</div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="empty-state" id="emptyState">此分类暂未落笔，可先观阅全部篇目。</div>
+
+    <footer class="colophon">
+      <span>Song Builder 示例 · 风格原型 #7 宋式清冷（汝窑天青）</span>
+      <span>点击任意标题静谧展开正文</span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      themeBtn.textContent = next === 'dark' ? '切换 · 天青烟雨' : '切换 · 寒潭夜雪';
+    });
+
+    document.querySelectorAll('.post-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.post-item');
+        const isOpen = item.dataset.open === 'true';
+        item.dataset.open = String(!isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+
+    const filters = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.post-item');
+    const emptyState = document.getElementById('emptyState');
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        const cat = btn.dataset.cat;
+        let visible = 0;
+        items.forEach((item) => {
+          const match = cat === 'all' || item.dataset.cat === cat;
+          item.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        emptyState.style.display = visible === 0 ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
