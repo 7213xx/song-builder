@@ -9,14 +9,14 @@ An all-in-one **Product Logic × Visual Aesthetics × Fluid Motion** Agent Skill
 
 Song Builder combines **JTBD / Shape Up / Simple and Usable / Laws of UX / Hooked / Microcopy** product methodology, **Refactoring UI** visual engineering principles, and **Apple Fluid Interfaces / Emil Kowalski** motion guidelines to turn an app idea or page description into ready-to-code product, UI, design token, and motion specifications.
 
-## Style Examples (`demo/`)
+## Live Examples (`demo/`)
 
-This repository includes two complete, zero-dependency interactive examples generated with `song-builder`, ready for free static hosting on Vercel:
+Live showcase hosted on Vercel: **[song-builder-beige.vercel.app](https://song-builder-beige.vercel.app)**
 
-| Example | Page Type | Style Archetype | Source | Key Highlights |
-| :--- | :--- | :--- | :--- | :--- |
-| **寒山听雨录** | Personal Blog | **Song Dynasty Cool Minimalist** (`宋式清冷 · 汝窑天青`) | [`demo/blog.html`](./demo/blog.html) | 80% misty white / 15% pine-soot ink / 5% Ru-ware celadon, subtle xuan-paper grain & corner ice-crackle SVG, Grid `0fr → 1fr` calm expansion, day/night toggle |
-| **素物集** | Personal E-Commerce Store | **Warm Cozy Lifestyle** (`温暖生活 · 日常治愈`) | [`demo/shop.html`](./demo/shop.html) | Warm rice-paper canvas (`#FAF7F2`), dual-layer warm charcoal shadows, `tabular-nums` pricing, Hick's Law ≤4 category pills, iOS-curve slide-over shopping bag drawer & reassuring microcopy |
+| Example | Page Type | Style Archetype | Live Demo | Source | Key Highlights |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **寒山听雨录** | Personal Blog | **Song Dynasty Cool Minimalist** (`宋式清冷 · 汝窑天青`) | [Live Preview ↗](https://song-builder-beige.vercel.app/blog) | [`demo/blog.html`](./demo/blog.html) | 80% misty white / 15% pine-soot ink / 5% Ru-ware celadon, subtle xuan-paper grain & corner ice-crackle SVG, Grid `0fr → 1fr` calm expansion, day/night toggle |
+| **素物集** | Personal E-Commerce Store | **Warm Cozy Lifestyle** (`温暖生活 · 日常治愈`) | [Live Preview ↗](https://song-builder-beige.vercel.app/shop) | [`demo/shop.html`](./demo/shop.html) | Warm rice-paper canvas (`#FAF7F2`), dual-layer warm charcoal shadows, `tabular-nums` pricing, Hick's Law ≤4 category pills, iOS-curve slide-over shopping bag drawer & reassuring microcopy |
 
 ### Example Prompts
 
