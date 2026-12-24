@@ -9,14 +9,14 @@
 
 融合 **JTBD / Shape Up / 简约至上 / Laws of UX / Hooked / Microcopy** 产品方法论、**Refactoring UI** 视觉工程法则与 **Apple Fluid Interfaces / Emil Kowalski** 流体动效原则，打通「产品逻辑（Why & What）→ 视觉系统（Look）→ 流体动效（Feel）」三层闭环，直接产出可写进代码的完整产品与设计规格。
 
-## 不同风格示例（`demo/`）
+## 在线风格示例（`demo/`）
 
-仓库内置两套零依赖、可直接部署到 Vercel 免费静态托管的交互式示例页面：
+已免费托管于 Vercel，点击可直接体验：**[song-builder-beige.vercel.app](https://song-builder-beige.vercel.app)**
 
-| 示例名称 | 页面类型 | 风格原型 | 源码路径 | 核心设计亮点 |
-| :--- | :--- | :--- | :--- | :--- |
-| **寒山听雨录** | 个人 Blog | **宋式清冷 / 汝窑天青** | [`demo/blog.html`](./demo/blog.html) | 80% 烟雨月白 · 15% 松烟淡墨 · 5% 汝窑天青；生宣纸微纤维肌理、边角冰裂纹与远山暗纹；Grid `0fr → 1fr` 静谧展开阅读与「天青烟雨 / 寒潭夜雪」昼夜切换 |
-| **素物集** | 个人商品电商 | **温暖生活 / 日常治愈** | [`demo/shop.html`](./demo/shop.html) | 暖米白画布（`#FAF7F2`）配暖炭双层顶光阴影、等宽数字标价（`tabular-nums`）、希克定律 ≤4 分类胶囊、iOS 曲线侧边购物袋抽屉与消虑微文案 |
+| 示例名称 | 页面类型 | 风格原型 | 在线预览 | 源码路径 | 核心设计亮点 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **寒山听雨录** | 个人 Blog | **宋式清冷 / 汝窑天青** | [在线预览 ↗](https://song-builder-beige.vercel.app/blog) | [`demo/blog.html`](./demo/blog.html) | 80% 烟雨月白 · 15% 松烟淡墨 · 5% 汝窑天青；生宣纸微纤维肌理、边角冰裂纹与远山暗纹；Grid `0fr → 1fr` 静谧展开阅读与「天青烟雨 / 寒潭夜雪」昼夜切换 |
+| **素物集** | 个人商品电商 | **温暖生活 / 日常治愈** | [在线预览 ↗](https://song-builder-beige.vercel.app/shop) | [`demo/shop.html`](./demo/shop.html) | 暖米白画布（`#FAF7F2`）配暖炭双层顶光阴影、等宽数字标价（`tabular-nums`）、希克定律 ≤4 分类胶囊、iOS 曲线侧边购物袋抽屉与消虑微文案 |
 
 ### 对应调用 Prompt 示例
 
