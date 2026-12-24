@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song Builder — Live Style Showcase</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text-1: #0F172A;
+      --text-2: #475569;
+      --text-3: #94A3B8;
+      --accent: #0F172A;
+      --accent-soft: #F1F5F9;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 24px -6px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.06), 0 18px 36px -10px rgba(15, 23, 42, 0.12);
+      --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      max-width: 580px;
+      color: var(--text-2);
+      font-size: 16px;
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-1);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      transition: transform 120ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .gh-link:hover { border-color: #CBD5E1; transform: translateY(-1px); }
+    .gh-link:active { transform: scale(0.98); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .card:active { transform: scale(0.985); }
+
+    .preview {
+      height: 196px;
+      padding: 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-song {
+      background: linear-gradient(155deg, #F4F6F5 0%, #EDF3F2 100%);
+      color: #212A2C;
+      font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    }
+    .preview-song .seal {
+      width: 22px;
+      height: 22px;
+      border-radius: 2px;
+      background: #9E473A;
+      color: #FAFBF9;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+    }
+    .preview-song .mock-title {
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .preview-song .mock-sub {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      font-size: 12px;
+      color: #5C6A6D;
+    }
+
+    .preview-warm {
+      background: linear-gradient(155deg, #FAF7F2 0%, #F5EFE6 100%);
+      color: #1C1917;
+    }
+    .preview-warm .pill {
+      display: inline-block;
+      background: #FFEDD5;
+      color: #9A3412;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .preview-warm .mock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      background: #FFFFFF;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+    }
+    .preview-warm .mock-price {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      color: #EA580C;
+      font-size: 16px;
+    }
+
+    .card-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--text-2);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--text-2);
+      flex: 1;
+    }
+
+    .cta {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+    footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-2);
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .gh-link { transition: none; }
+      .card:hover, .gh-link:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Song Builder · Live Examples</div>
+        <h1>Product Logic × Visual Craft × Fluid Motion</h1>
+        <p class="lead">
+          以下两个可交互静态示例均严格按 <strong>song-builder</strong> 的三层工程铁律生成，展示同一套设计引擎在不同页面类型与风格原型下的落地效果。
+        </p>
+      </div>
+      <a class="gh-link" href="https://github.com/7213xx/song-builder" target="_blank" rel="noreferrer">
+        GitHub 仓库 ↗
+      </a>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="./blog">
+        <div class="preview preview-song">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:#4D7370;letter-spacing:0.12em;">壹 · 宋式清冷</span>
+            <span class="seal">印</span>
+          </div>
+          <div>
+            <div class="mock-title">寒山听雨录</div>
+            <div class="mock-sub">80% 烟雨月白 · 15% 松烟淡墨 · 5% 汝窑天青 · 支持昼夜切换</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="tag">个人 Blog</span>
+            <span class="tag">宋式清冷 / 汝窑天青</span>
+          </div>
+          <h2>个人独立博客 · 寒山听雨录</h2>
+          <p>
+            采用生宣微纤维肌理、边角汝窑开片冰裂纹、极细水平线目录与 Grid 0fr → 1fr 静谧展开阅读，零弹跳干扰，内置「天青烟雨 / 寒潭夜雪」昼夜模式。
+          </p>
+          <span class="cta">打开在线示例 →</span>
+        </div>
+      </a>
+
+      <a class="card" href="./shop">
+        <div class="preview preview-warm">
+          <span class="pill">温暖生活 · 独立器物小店</span>
+          <div class="mock-row">
+            <div>
+              <div style="font-size:14px;font-weight:650;">柴烧粗陶手冲杯 · 220ml</div>
+              <div style="font-size:12px;color:#78716C;margin-top:2px;">手工拉坯 · 顺丰包邮破损补发</div>
+            </div>
+            <div class="mock-price">¥168</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="meta-row">
+            <span class="tag">个人商品电商</span>
+            <span class="tag">温暖生活 / 日常治愈</span>
+          </div>
+          <h2>独立器物小店 · 素物集</h2>
+          <p>
+            暖米白画布搭配暖炭双层顶光阴影、等宽数字标价、源点快速预览弹窗与 iOS 曲线侧边购物袋抽屉，完整呈现加购反馈、空状态与消虑微文案。
+          </p>
+          <span class="cta">打开在线示例 →</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      <span>Built with <code>song-builder</code> Agent Skill</span>
+      <span>Zero dependencies · Static HTML · Hosted on Vercel</span>
+    </footer>
+  </div>
+</body>
+</html>
