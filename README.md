@@ -1,41 +1,51 @@
 # Song Builder (`song-builder`)
 
-独立产品与工程化 UI / 动效一体化设计准则引擎 Agent Skill。
+**English** | [简体中文](./README.zh-CN.md)
 
-融合 **JTBD / Shape Up / 简约至上 / Laws of UX / Hooked / Microcopy** 产品方法论、**Refactoring UI** 视觉工程法则与 **Apple Fluid Interfaces / Emil Kowalski** 流体动效原则，打通「产品逻辑（Why & What）→ 视觉系统（Look）→ 流体动效（Feel）」三层闭环，直接产出可写进代码的完整产品与设计规格。
+An all-in-one **Product Logic × Visual Aesthetics × Fluid Motion** Agent Skill for indie developers and product builders.
 
-## 目录结构
+Song Builder combines **JTBD / Shape Up / Simple and Usable / Laws of UX / Hooked / Microcopy** product methodology, **Refactoring UI** visual engineering principles, and **Apple Fluid Interfaces / Emil Kowalski** motion guidelines to turn an app idea or page description into ready-to-code product, UI, design token, and motion specifications.
+
+## Structure
 
 ```text
 song-builder/
-├── SKILL.md                          # 核心方法论、三层 10 条铁律与 7 大输出模块定义
+├── SKILL.md                          # Core methodology, 10 rules across 3 layers, and 7 output modules
 └── references/
-    ├── product-ux-laws.md            # 产品逻辑、JTBD、简约四刀法与 Laws of UX 量化红线
-    ├── style-archetypes.md           # 风格原型与色温/性格校准参考（含宋式清冷等）
-    ├── page-patterns.md              # 常见页型信息架构与组件配方
-    └── motion-guidelines.md          # 流体动效原则、曲线参数与多技术栈动效库选型
+    ├── product-ux-laws.md            # Product logic, JTBD, 4-strategy simplification, and Laws of UX guardrails
+    ├── style-archetypes.md           # Style archetypes, color temperature, and personality calibration
+    ├── page-patterns.md              # Information architecture and component recipes by page type
+    └── motion-guidelines.md          # Fluid motion principles, easing/spring tokens, and library picks
 ```
 
-## 安装方式
+## Installation
 
-### 全局安装（Antigravity / Claude Code / Codex 等 Agent Skills）
+### Global installation (Antigravity / Claude Code / Codex / Agent Skills)
 
 ```bash
 git clone https://github.com/7213xx/song-builder.git ~/.agents/skills/song-builder
 ```
 
-如需在 Antigravity 全局配置目录中显式链接：
+To explicitly link it in Antigravity's global configuration directory:
 
 ```bash
 ln -sfn ~/.agents/skills/song-builder ~/.gemini/config/skills/song-builder
 ```
 
-## 使用方式
+## Usage
 
-在对话中调用 `song-builder`（或 `/song-builder`），提供：
+Invoke `song-builder` (or `/song-builder`) in your AI coding agent and provide:
 
-1. **APP 类型 / 页面内容**：如订阅管理 App、习惯打卡、Paywall 付费墙、数据看板等
-2. **风格 / 产品性格**：如极客工具、温暖生活、极简静奢、暗黑先锋、宋式清冷（汝窑天青）等
-3. **目标技术栈（可选）**：Web/React、Vue、iOS SwiftUI、React Native、Flutter
+1. **App Type / Page Content**: e.g., subscription manager, habit tracker, AI podcast reader, paywall, personal profile, analytics dashboard, settings form.
+2. **Style / Product Personality**: e.g., geek tool, warm lifestyle, playful & vibrant, editorial reading, quiet luxury, dark avant-garde, Song-dynasty celadon minimalism (`宋式清冷`), or a custom brand color.
+3. **Target Stack (optional)**: Web/React, CSS/Vue, iOS SwiftUI, React Native, or Flutter.
 
-Skill 将按 7 大模块输出：产品逻辑与交互体检、产品性格基调卡片、完整配色方案、可直接复制的设计与动效 Token、页面布局与组件方案、微交互动效配方与动效库选型、发布前速检清单。
+### What It Outputs (7 Modules)
+
+0. **Product & UX Blueprint**: 1-sentence JTBD, breadboarding flow, simplification checklist, Laws of UX audit, and microcopy.
+1. **Personality Profile**: Visual tone, neutral color temperature, radius scale, typography, icon set, motion feel, and copy voice.
+2. **Complete Color System**: 8-step tinted neutrals, 5-step brand scale, paired semantic states, and dark-mode elevation rules.
+3. **Design & Motion Tokens**: Copy-paste CSS variables (or framework-specific tokens) with `prefers-reduced-motion` fallbacks.
+4. **Layout & Component Blueprint**: Information hierarchy, 8pt spacing table, component specs (`tabular-nums`, button hierarchy), and empty/error states.
+5. **Motion & Library Blueprint**: Recommended motion library, per-interaction timing/curve specs, and zero-motion zones.
+6. **Pre-Ship Audit Checklist**: Tailored `❌ Common Pitfall → ✅ Acceptance Standard` checklist covering product, visual, and motion details.
